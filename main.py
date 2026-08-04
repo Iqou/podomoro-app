@@ -10,14 +10,15 @@ class App(ctkinter.CTk):
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        self.duration = 15
+        self.duration = 15 # in seconds
         self.remaining = self.duration
         self.end_time = None
         self.running = False
         self.time_job = None
 
-
-        self.TimeLabel = ctkinter.CTkLabel(self, text=self.format_time(self.remaining), font=("Arial", 30))
+        self.checkbox_frame = ctkinter.CTkFrame(self)
+        self.checkbox_frame.grid(row=0, column=0, padx=10, pady=(10, 0))
+        self.TimeLabel = ctkinter.CTkLabel(self.checkbox_frame, text=self.format_time(self.remaining), font=("Arial", 64))
         self.TimeLabel.grid(row= 0, column=0, padx=20, pady=10)
 
         self.button = ctkinter.CTkButton(self, text="Start Pomodoro", command = self.start_button)
