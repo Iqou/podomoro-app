@@ -10,7 +10,7 @@ class App(ctkinter.CTk):
         self.grid_columnconfigure(0, weight=1)
         self.grid_rowconfigure(0, weight=1)
 
-        self.duration = 25*60
+        self.duration = 15
         self.remaining = self.duration
         self.end_time = None
         self.running = False
@@ -25,7 +25,7 @@ class App(ctkinter.CTk):
 
     def format_time(self, total_seconds):
         minutes, seconds = divmod(total_seconds, 60)
-        return f"{minutes:.0f}:{seconds:02.0f}"
+        return f"{minutes:02.0f}:{seconds:02.0f}"
 
     def start_button(self):
         if self.running:

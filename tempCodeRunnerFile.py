@@ -1,0 +1,2 @@
+
+        self.remaining = self.duration
